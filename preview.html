@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Preview — ResumeForge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/preview.css">
+</head>
+<body>
+
+  <!-- Preview controls (hidden on print) -->
+  <div class="preview-controls no-print">
+    <div class="bg-canvas"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="grid-overlay"></div></div>
+    <div class="controls-bar">
+      <a href="builder.html" class="secondary-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" transform="rotate(180,12,12)"/></svg>
+        Edit Resume
+      </a>
+      <div class="preview-title">
+        <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="8" fill="url(#lg4)"/>
+          <path d="M9 10h12M9 15h18M9 20h14M9 25h10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="27" cy="10" r="3" fill="white" opacity="0.9"/>
+          <defs><linearGradient id="lg4" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+        </svg>
+        Resume Preview
+      </div>
+      <button class="primary-btn" style="width:auto;padding:10px 22px;" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Download PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Resume Document -->
+  <div class="resume-wrapper no-print-pad">
+    <div class="resume-doc" id="resumeDoc">
+
+      <!-- HEADER -->
+      <header class="resume-header">
+        <div class="rh-left">
+          <h1 class="rh-name" id="rName">Your Name</h1>
+          <p class="rh-title" id="rTitle">Software Engineer</p>
+          <div class="rh-links" id="rLinks"></div>
+        </div>
+        <div class="rh-right">
+          <div class="rh-contact" id="rContact"></div>
+        </div>
+      </header>
+
+      <!-- SUMMARY -->
+      <section class="r-section" id="rSummarySection">
+        <div class="r-section-title">
+          <span class="r-section-icon">◆</span>
+          Professional Summary
+        </div>
+        <p class="r-summary" id="rSummary"></p>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="r-section" id="rEducationSection">
+        <div class="r-section-title">
+          <span class="r-section-icon">◆</span>
+          Education
+        </div>
+        <div id="rEducation"></div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="r-section" id="rSkillsSection">
+        <div class="r-section-title">
+          <span class="r-section-icon">◆</span>
+          Skills & Technologies
+        </div>
+        <div class="r-skills-grid" id="rSkills"></div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="r-section" id="rExpSection">
+        <div class="r-section-title">
+          <span class="r-section-icon">◆</span>
+          Work Experience & Internships
+        </div>
+        <div id="rExperience"></div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="r-section" id="rProjectsSection">
+        <div class="r-section-title">
+          <span class="r-section-icon">◆</span>
+          Projects
+        </div>
+        <div id="rProjects"></div>
+      </section>
+
+      <!-- CERTIFICATIONS -->
+      <section class="r-section" id="rCertsSection">
+        <div class="r-section-title">
+          <span class="r-section-icon">◆</span>
+          Certifications & Achievements
+        </div>
+        <div id="rCerts"></div>
+      </section>
+
+      <!-- EXTRA-CURRICULAR -->
+      <section class="r-section" id="rExtraSection">
+        <div class="r-section-title">
+          <span class="r-section-icon">◆</span>
+          Extra-Curricular Activities
+        </div>
+        <div class="r-extra" id="rExtra"></div>
+      </section>
+
+      <!-- LANGUAGES -->
+      <section class="r-section" id="rLangSection">
+        <div class="r-section-title">
+          <span class="r-section-icon">◆</span>
+          Languages
+        </div>
+        <div class="r-lang-list" id="rLangs"></div>
+      </section>
+
+    </div><!-- /resume-doc -->
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-init.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/page-init.js"></script>
+</body>
+</html>

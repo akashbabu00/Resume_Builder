@@ -1,0 +1,397 @@
+/* ============================================
+   RESUMEFORGE — Resume Preview & Print Styles
+   ============================================ */
+
+body {
+  background: var(--surface);
+}
+
+/* ---- Controls Bar ---- */
+.preview-controls {
+  position: relative;
+  z-index: 10;
+}
+.controls-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  background: rgba(15,15,26,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.preview-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+}
+
+/* ---- Wrapper & Document ---- */
+.resume-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 48px 24px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.resume-doc {
+  width: 100%;
+  max-width: 794px; /* A4 width approx */
+  background: #ffffff;
+  color: #1a1a2e;
+  border-radius: 4px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.1);
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  animation: fadeSlideUp 0.5s ease;
+}
+
+/* ============================================
+   RESUME CONTENT STYLES (light, print-ready)
+   ============================================ */
+
+/* Header */
+.resume-header {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+  padding: 40px 48px 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.resume-header::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  right: -10%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(167,139,250,0.2) 0%, transparent 60%);
+}
+.resume-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #818cf8, #a78bfa, #c4b5fd);
+}
+
+.rh-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.rh-title {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.75);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+.rh-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.rh-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.7);
+}
+.rh-link svg { opacity: 0.7; }
+
+.rh-contact {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.rh-contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.8);
+}
+
+/* Content area */
+.r-section {
+  padding: 24px 48px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.r-section:last-child { border-bottom: none; }
+
+.r-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4338ca;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e0e7ff;
+}
+.r-section-icon {
+  font-size: 0.6rem;
+  color: #818cf8;
+}
+
+/* Summary */
+.r-summary {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #374151;
+}
+
+/* Education entries */
+.r-edu-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f8fafc;
+}
+.r-edu-entry:last-child { border-bottom: none; margin-bottom: 0; }
+
+.r-edu-left h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  margin-bottom: 3px;
+}
+.r-edu-left .r-institution {
+  font-size: 0.83rem;
+  color: #4338ca;
+  font-weight: 500;
+}
+.r-edu-left .r-edu-details {
+  font-size: 0.78rem;
+  color: #6b7280;
+  margin-top: 3px;
+}
+.r-edu-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+.r-date-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background: #eef2ff;
+  color: #4338ca;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.r-grade {
+  display: block;
+  font-size: 0.78rem;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* Skills */
+.r-skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.r-skill-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.r-skill-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #374151;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  min-width: 130px;
+  flex-shrink: 0;
+}
+.r-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.r-skill-tag {
+  padding: 3px 10px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  color: #374151;
+}
+
+/* Experience & Projects */
+.r-exp-entry, .r-project-entry {
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f8fafc;
+}
+.r-exp-entry:last-child, .r-project-entry:last-child { border-bottom: none; margin-bottom: 0; }
+
+.r-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+.r-entry-header h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e1b4b;
+}
+.r-company {
+  font-size: 0.82rem;
+  color: #4338ca;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.r-description {
+  font-size: 0.82rem;
+  color: #374151;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+.r-project-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+.r-proj-link {
+  font-size: 0.76rem;
+  color: #4338ca;
+  font-weight: 500;
+  text-decoration: underline;
+}
+.r-tech-used {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.r-tech-tag {
+  padding: 2px 8px;
+  background: #ede9fe;
+  color: #5b21b6;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* Certs */
+.r-cert-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f8fafc;
+  font-size: 0.84rem;
+}
+.r-cert-entry:last-child { border-bottom: none; }
+.r-cert-name { font-weight: 600; color: #1e1b4b; }
+.r-cert-issuer { color: #6b7280; font-size: 0.78rem; margin-top: 2px; }
+.r-cert-date { color: #9ca3af; font-size: 0.75rem; flex-shrink: 0; }
+
+/* Extra-curricular */
+.r-extra {
+  font-size: 0.84rem;
+  color: #374151;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* Languages */
+.r-lang-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.r-lang-tag {
+  padding: 5px 14px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: #374151;
+}
+
+/* Empty state */
+.r-empty {
+  font-size: 0.84rem;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  .no-print { display: none !important; }
+  .preview-controls { display: none !important; }
+  .bg-canvas { display: none !important; }
+
+  .resume-wrapper {
+    padding: 0;
+  }
+
+  .resume-doc {
+    max-width: 100%;
+    width: 100%;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .r-section { padding: 16px 40px; }
+  .resume-header { padding: 32px 40px 28px; }
+
+  /* Ensure no page breaks inside entries */
+  .r-edu-entry, .r-exp-entry, .r-project-entry, .r-cert-entry {
+    page-break-inside: avoid;
+  }
+  .r-section { page-break-inside: avoid; }
+}
+
+@media (max-width: 640px) {
+  .resume-header { flex-direction: column; }
+  .rh-contact { text-align: left; }
+  .rh-contact-item { justify-content: flex-start; }
+  .r-section { padding: 20px 24px; }
+  .resume-header { padding: 28px 24px; }
+}

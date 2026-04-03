@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — ResumeForge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="bg-canvas">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="app-nav">
+    <div class="nav-brand">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="10" fill="url(#logoGrad2)"/>
+        <path d="M9 10h12M9 15h18M9 20h14M9 25h10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="27" cy="10" r="3" fill="white" opacity="0.9"/>
+        <defs>
+          <linearGradient id="logoGrad2" x1="0" y1="0" x2="36" y2="36">
+            <stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      ResumeForge
+    </div>
+    <div class="nav-actions">
+      <span id="navUserName" class="text-muted" style="font-size:0.85rem;"></span>
+      <div class="user-avatar" id="userAvatar" onclick="toggleUserMenu()">U</div>
+      <div class="user-menu" id="userMenu">
+        <button onclick="goToBuilder()">✏️ Edit Resume</button>
+        <button onclick="window.location.href='preview.html'">👁️ Preview Resume</button>
+        <hr/>
+        <button onclick="signOut()" class="danger">🚪 Sign Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="dashboard-main page-enter">
+    <!-- Hero -->
+    <section class="dash-hero">
+      <div class="hero-text">
+        <p class="hero-greeting" id="heroGreeting">Good morning 👋</p>
+        <h1 id="heroName">Welcome back!</h1>
+        <p class="hero-sub">Your resume is <span id="completionPct" class="highlight">0%</span> complete. Keep filling it up!</p>
+      </div>
+      <div class="hero-actions">
+        <button class="primary-btn" style="width:auto;padding:12px 28px;" onclick="goToBuilder()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Build Resume
+        </button>
+        <button class="secondary-btn" onclick="window.location.href='preview.html'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Preview
+        </button>
+      </div>
+    </section>
+
+    <!-- Completion ring -->
+    <section class="stats-grid">
+      <div class="stat-card completion-card">
+        <div class="completion-ring-wrap">
+          <svg class="ring" viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="40"/>
+            <circle class="ring-fill" id="ringFill" cx="50" cy="50" r="40"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="251.2"/>
+          </svg>
+          <span class="ring-label" id="ringLabel">0%</span>
+        </div>
+        <div>
+          <h3>Profile Complete</h3>
+          <p class="text-muted">Fill all sections to maximize your chances</p>
+          <div class="section-checklist" id="sectionChecklist"></div>
+        </div>
+      </div>
+
+      <div class="stat-card tips-card">
+        <h3>💡 Pro Tips</h3>
+        <ul class="tips-list">
+          <li>Quantify achievements — "Increased performance by 40%" beats vague claims</li>
+          <li>Tailor your skills section to every job description</li>
+          <li>Use action verbs: Built, Led, Designed, Improved…</li>
+          <li>Keep it to 1 page for freshers, 2 max for experienced</li>
+          <li>Add your GitHub & LinkedIn — recruiters always check</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Quick sections overview -->
+    <section class="quick-sections">
+      <h2 class="section-heading">Resume Sections</h2>
+      <div class="sections-grid" id="sectionsGrid"></div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-init.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/page-init.js"></script>
+</body>
+</html>

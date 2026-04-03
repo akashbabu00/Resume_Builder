@@ -1,0 +1,265 @@
+/* ============================================
+   RESUMEFORGE — Auth Page Styles
+   ============================================ */
+
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  position: relative;
+}
+
+/* ---- Floating Resume Preview Cards ---- */
+.floating-cards {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.resume-card {
+  position: absolute;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 18px;
+  backdrop-filter: blur(8px);
+  width: 180px;
+}
+.resume-card .rc-header {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(99,102,241,0.4), rgba(139,92,246,0.4));
+  margin-bottom: 12px;
+}
+.resume-card .rc-line {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+.rc-line.long { width: 100%; }
+.rc-line.medium { width: 70%; }
+.rc-line.short { width: 45%; }
+.resume-card .rc-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+  margin: 12px 0;
+}
+
+.card-1 {
+  top: 12%; left: 5%;
+  animation: floatCard1 7s ease-in-out infinite;
+  transform: rotate(-8deg);
+}
+.card-2 {
+  bottom: 15%; left: 3%;
+  animation: floatCard2 9s ease-in-out infinite;
+  transform: rotate(5deg);
+}
+.card-3 {
+  top: 20%; right: 5%;
+  animation: floatCard3 6s ease-in-out infinite;
+  transform: rotate(7deg);
+  width: 150px;
+}
+
+@keyframes floatCard1 {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(-6deg) translateY(-16px); }
+}
+@keyframes floatCard2 {
+  0%, 100% { transform: rotate(5deg) translateY(0); }
+  50% { transform: rotate(7deg) translateY(-12px); }
+}
+@keyframes floatCard3 {
+  0%, 100% { transform: rotate(7deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(-20px); }
+}
+
+/* ---- Auth Container ---- */
+.auth-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 440px;
+  animation: fadeSlideUp 0.5s ease;
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.brand-tagline {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* ---- Auth Card ---- */
+.auth-card {
+  background: rgba(22, 22, 42, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03) inset;
+}
+
+/* ---- Tabs ---- */
+.auth-tabs {
+  display: flex;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 28px;
+  gap: 4px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 9px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--indigo), var(--violet));
+  color: white;
+  box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+}
+
+/* ---- Form Section ---- */
+.form-section { display: none; }
+.form-section.active { display: block; }
+
+.form-section h2 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+.form-sub {
+  color: var(--text-secondary);
+  font-size: 0.87rem;
+  margin-bottom: 24px;
+}
+
+/* ---- Google Button ---- */
+.google-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 18px;
+}
+.google-btn:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.2);
+  transform: translateY(-1px);
+}
+.google-btn:active { transform: translateY(0); }
+
+/* ---- Divider ---- */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 18px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ---- Input extras ---- */
+.eye-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+  transition: color 0.2s;
+}
+.eye-btn:hover { color: var(--text-primary); }
+
+.forgot-link {
+  display: block;
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--violet-light);
+  margin-bottom: 18px;
+  margin-top: -10px;
+}
+
+/* ---- Password strength ---- */
+.password-strength {
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  transition: width 0.4s, background 0.4s;
+}
+
+/* ---- Error ---- */
+.error-msg {
+  font-size: 0.83rem;
+  color: var(--danger);
+  margin-top: 12px;
+  min-height: 20px;
+  animation: fadeSlideUp 0.2s ease;
+}
+
+/* ---- Footer ---- */
+.auth-footer {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ---- No-icon inputs (no padding-left offset) ---- */
+.input-wrap input:not(.has-icon) {
+  padding-left: 14px;
+}
+
+@media (max-width: 480px) {
+  .auth-card { padding: 24px 20px; }
+  .floating-cards { display: none; }
+}
